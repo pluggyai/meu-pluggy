@@ -1,57 +1,28 @@
-Hello fellow developer,
+# Pluggy Passport
 
-*Pluggy’s* mission is to allow users to own their financial data empowering them to not only have unlimited access to their information, but also to know who they share this information with and to revoke that access.
+[Português do Brasil](README.pt-BR.md)
 
-*MeuPluggy* is born with that premise, becoming a **free** consumer application that provides consent & data management so users can use their information as they need, and have full control of which third-party applications they share their access and to revoke that access if its not wanted.
+[Open your Wallet](https://passport.pluggy.ai/en/connections) and connect your bank. If it's already there, choose how you want to use it.
 
-Please join our discord server to discuss about the project, request features, report bugs and more: [https://discord.gg/EanrwJADby](https://discord.gg/EanrwJADby).
+## Connect an AI agent
 
-### Intro
+1. [Open the agent setup](https://passport.pluggy.ai/en/assistente) and choose your assistant.
+2. Follow the instructions for that assistant. If it asks for a connector URL, copy the MCP URL shown in Passport.
+3. Review the requested permissions and approve the connection. Try asking “Which banks can you see?”
 
-This repository works as an open project that allows any MeuPluggy user the possibility to request a feature, report a bug or debate over the sharing of Open Finance data.
+You can skip API credentials and item IDs for this setup.
 
-Pluggy’s development team is actively working on improving this application to provide a solution to finance, data & consent management, allowing developers to create tailor-made experiences around the Pluggy Data API and other no-code integrations.
+## Use the API from your server
 
-### Connecting your bank account to MeuPluggy
+1. Open [API access](https://passport.pluggy.ai/en/acesso-api). Verify your CPF if prompted. Create a personal team or select one you own.
+2. Choose the bank connections to share and select **Create access**. Store the Client ID and Client Secret securely on your server. The secret appears only once.
+3. Under **Connections in the API**, look for **Available in the API**. Copy the `itemId` under the bank you want to query. Already have access? Start here.
+4. Follow the [API guide](https://passport.pluggy.ai/en/api-guide) to get an `apiKey` and request `GET /accounts?itemId=…`.
 
-First you will require to sign up at https://meu.pluggy.ai this will allow you to track all the consents made to third-parties and connect your bank accounts.
+Each ID belongs to that connection in your application. Wallet and MCP IDs won't work here. Personal access doesn't list connections via `GET /v2/items`. You can copy the ID without setting up a webhook.
 
-![Meu Pluggy Index](./assets/meu_pluggy_intro.png)
+You can change which connections you share or revoke access from [API access](https://passport.pluggy.ai/en/acesso-api).
 
-Press the main button to connect, find the institution you want to connect and connect through the authorization process. Most of the financial institution support the official Open Finance connectivity.
+## Feedback
 
-<img src="./assets//connect_account.png" width=40%> <img src="./assets//connect_account_2.png" width=40%>
-
-Once connected you will be able to review all the information provided by the institution (checking account, savings account, credit cards, transactions, loans) and will be backup at Pluggy for you to keep track even after account its closed.
-
-The information can be exported to spreadsheets, google sheets, etc. We are actively working with feedback of the community to improve the user experience.
-
-![Account connected](./assets//account_connected.png)
-
-### How to setup your developer access to your data?
-
-Once you have already granted access to your Financial Institution account on [MeuPluggy](https://meu.pluggy.ai), you will be able to access the data through API using our existing documentation and SDKs.
-
-First you will be required to create an account on our [Dashboard (our Developer Portal)](https://dashboard.pluggy.ai), and you will begin a 15 days trial (Don’t worry you will be able to pull information after expires anyway). 
-
-Customize your application to list the *MeuPluggy* connector as one of your desired connectors as shown in the following pictures:
-
-![Dashboard Customization](./assets//dashboard_customize.png)
-
-![Dashboard Customized](./assets//dashboard_customized.png)
-
-After MeuPluggy is on the Connector List, go to your Application’s page and create a Development Application. This will grant you access to Pluggy API with a development `client_id` & `client_secret`
-
-<img src="./assets//dashboard_new_application.png" width=40%> <img src="./assets//dashboard_new_app_created.png" width=40%>
-
-Open the Demo application, to easily link your existing *MeuPluggy* account to your *Pluggy Developer* account, using the MeuPluggy OAuth Authorization.
-
-<img src="./assets//connect_meupluggy.png" width=30%> <img src="./assets//authorize_meupluggy.png" width=50%>
-
-**IMPORTANT:** If you have multiple banks configured in MeuPluggy, you'll need to do this once per connected bank in MeuPluggy (bank, not bank account).
-
-Once the authorization has been granted the connection will be available for you to pull information. This authorization acts like a Proxy to the original connection that its own and maintained by MeuPluggy, and will refresh the information on a daily basis.
-
-<img src="./assets//meupluggy_authorized.png" width=70%>
-
-Using the `client_id` and `client_secret` recovered before you will be able to pull your information using our [SDKs, Integrations and more](https://docs.pluggy.ai), and feel free to reach out at our [Discord Server](https://discord.gg/EanrwJADby)
+Join [Discord](https://discord.gg/EanrwJADby) or [open an issue](https://github.com/pluggyai/meu-pluggy/issues). Tell us where you got stuck. Keep credentials, IDs and financial information private.
